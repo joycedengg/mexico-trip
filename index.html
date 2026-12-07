@@ -486,7 +486,7 @@ function build() {
     const name = esc(clean(r["Name"]));
     const url = mapUrl(r["Map link"], r["Address"]);
     const inK = parseDate(r["Check-in"]), outK = parseDate(r["Check-out"]);
-    if (inK) add(inK, { sort: 9500, html: eventHtml("", `🏨 ${T[lang].checkIn}`, name, [whoBadge(r["Who"], true)], "", mapBtn(url)) });
+    if (inK) add(inK, { sort: 9500, html: eventHtml("", `🏨 ${T[lang].checkIn}`, name, [whoBadge(r["Who"], true)], "", mapBtn(url), "", clean(r["Photo"])) });
     if (outK) add(outK, { sort: -1, html: eventHtml("", `🧳 ${T[lang].checkOut}`, name, [], "", "") });
   });
 
@@ -587,7 +587,9 @@ function renderStays(trip) {
     const inK = parseDate(r["Check-in"]), outK = parseDate(r["Check-out"]);
     const url = mapUrl(r["Map link"], addr);
     const notes = esc(pick(r, "Notes", "Notes (中文)"));
+    const photo = clean(r["Photo"]);
     return `<section class="card">
+      ${photo ? `<img class="ev-photo" style="margin-bottom:14px" src="${esc(photo)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
       <div class="ev-title" style="font-size:21px">${esc(clean(r["Name"]))}</div>
       ${addr ? `<div class="ev-sub" style="margin-top:4px">${esc(addr)}</div>` : ""}
       <div class="badges">${whoBadge(r["Who"], true)}</div>
