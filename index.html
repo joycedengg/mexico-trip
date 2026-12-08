@@ -647,9 +647,14 @@ function updateActiveDay(instant) {
   strip.parentElement.classList.toggle("stuck", strip.getBoundingClientRect().top <= 0.5 && window.scrollY > 0);
   if (Date.now() < spyPausedUntil) return;
   const cards = [...document.querySelectorAll('section.card[id^="d-"]')]; if (!cards.length) return;
-  const line = strip.getBoundingClientRect().bottom + 24;
-  let cur = cards[0];
-  for (const c of cards) if (c.getBoundingClientRect().top <= line) cur = c;
+  // Highlight the day that takes up the most of the visible screen below the bar
+  const top = strip.getBoundingClientRect().bottom, bottom = window.innerHeight;
+  let cur = cards[0], best = -1;
+  for (const c of cards) {
+    const r = c.getBoundingClientRect();
+    const seen = Math.min(r.bottom, bottom) - Math.max(r.top, top);
+    if (seen > best + 1) { best = seen; cur = c; }
+  }
   // At the very bottom the last days can't reach the top, so keep whichever day was tapped
   if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.body.scrollHeight - 4 && activeDay && document.getElementById("d-" + activeDay)) return setActiveChip(activeDay, instant);
   setActiveChip(cur.id.slice(2), instant);
