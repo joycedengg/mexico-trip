@@ -486,7 +486,8 @@ function build() {
     const name = esc(clean(r["Name"]));
     const url = mapUrl(r["Map link"], r["Address"]);
     const inK = parseDate(r["Check-in"]), outK = parseDate(r["Check-out"]);
-    if (inK) add(inK, { sort: 9500, html: eventHtml("", `🏨 ${T[lang].checkIn}`, name, [whoBadge(r["Who"], true)], "", mapBtn(url), "", clean(r["Photo"])) });
+    const inT = clean(r["Check-in time"]);
+    if (inK) add(inK, { sort: inT ? (minutes(inT) ?? 9500) : 9500, html: eventHtml(inT ? fmtTime(inT) : "", `🏨 ${T[lang].checkIn}`, name, [whoBadge(r["Who"], true)], "", mapBtn(url), "", clean(r["Photo"])) });
     if (outK) add(outK, { sort: -1, html: eventHtml("", `🧳 ${T[lang].checkOut}`, name, [], "", "") });
   });
 
