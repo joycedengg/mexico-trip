@@ -274,7 +274,7 @@ const T = {
     navDays: "Days", navFlights: "Flights", navStays: "Stay",
     day: n => `Day ${n}`, today: "Today", nothing: "Nothing planned yet.",
     ideas: "Ideas (no date yet)", map: "Map", copy: "Copy address", copied: "Copied",
-    call: "Call", listing: "View listing", invite: "Join trip on Airbnb", checkIn: "Check in", checkOut: "Check out", flight: "Flight",
+    call: "Call", listing: "View listing", link: "Open link", invite: "Join trip on Airbnb", checkIn: "Check in", checkOut: "Check out", flight: "Flight",
     departs: "Departs", arrives: "Arrives", flightNo: "Flight", booked: "Booked", notBooked: "Not booked yet", waitlist: "Waitlist", tentative: "Tentative",
     noFlights: "No flights added yet.", noStays: "No places to stay added yet.",
     offline: "Couldn't reach the sheet. Showing the last saved copy.",
@@ -286,7 +286,7 @@ const T = {
     navDays: "每日行程", navFlights: "航班", navStays: "住宿",
     day: n => `第${n}天`, today: "今天", nothing: "暂无安排。",
     ideas: "备选（日期未定）", map: "地图", copy: "复制地址", copied: "已复制",
-    call: "打电话", listing: "查看房源", invite: "加入Airbnb行程", checkIn: "入住", checkOut: "退房", flight: "航班",
+    call: "打电话", listing: "查看房源", link: "打开链接", invite: "加入Airbnb行程", checkIn: "入住", checkOut: "退房", flight: "航班",
     departs: "起飞", arrives: "到达", flightNo: "航班号", booked: "已预订", notBooked: "尚未预订", waitlist: "候补中", tentative: "暂定",
     noFlights: "还没有添加航班。", noStays: "还没有添加住宿。",
     offline: "暂时无法连接表格，正在显示上次保存的内容。",
@@ -524,8 +524,8 @@ function dayItemHtml(r) {
   const place = [clean(r["Place"]), clean(r["Address"])].filter(Boolean);
   const sub = place.length && place[0] !== title ? esc(place.join(" · ")) : esc(clean(r["Address"]));
   const url = mapUrl(r["Map link"], r["Place"], r["Address"]);
-  const photo = clean(r["Photo"]);
-  return eventHtml(fmtTimeRange(r["Time"]), title, sub, [whoBadge(r["Who"], true), statusBadge(r["Status"])], esc(pick(r, "Notes", "Notes (中文)")), mapBtn(url), "", photo);
+  const photo = clean(r["Photo"]), link = clean(r["Link"]);
+  return eventHtml(fmtTimeRange(r["Time"]), title, sub, [whoBadge(r["Who"], true), statusBadge(r["Status"])], esc(pick(r, "Notes", "Notes (中文)")), mapBtn(url) + (link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">🔗 ${T[lang].link}</a>` : ""), "", photo);
 }
 
 /* ===== Views ===== */
